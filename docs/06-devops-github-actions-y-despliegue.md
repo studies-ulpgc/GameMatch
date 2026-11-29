@@ -163,3 +163,4 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 * [04 - Patrones de Diseño y Algoritmos →](./04-patrones-de-diseno-y-algoritmos.md)
 * [05 - Calidad, SonarQube y Testing →](./05-calidad-sonarqube-y-testing.md)
 * [07 - Interfaz, Accesibilidad y Gestión de Errores →](./07-interfaz-accesibilidad-y-gestion-errores.md)
+* [08 - Desarrollo Asistido por Agentes →](./08-desarrollo-asistido-por-agentes.md)

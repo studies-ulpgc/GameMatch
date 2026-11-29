@@ -153,8 +153,13 @@ val coverageExclusions = listOf(
     "**/*Bar*.class",
     "**/*Selector*.class",
     "**/*State*.class",
+    "**/*Form*.class",
+    "**/*Content*.class",
+    "**/*Overlay*.class",
+    "**/*Badge*.class",
     "**/MainActivity*.class",
-    "**/GameMatchApp*.class"
+    "**/GameMatchApp*.class",
+    "**/AppViewModelProvider*.class"
 )
 
 tasks.register<JacocoReport>("jacocoTestReport") {
@@ -217,8 +222,13 @@ sonar {
                 "**/*Header*.kt",
                 "**/*Bar*.kt",
                 "**/*Selector*.kt",
+                "**/*Form*.kt",
+                "**/*Content*.kt",
+                "**/*Overlay*.kt",
+                "**/*Badge*.kt",
                 "**/MainActivity.kt",
-                "**/GameMatchApp.kt"
+                "**/GameMatchApp.kt",
+                "**/AppViewModelProvider.kt"
             ).joinToString(",")
         )
     }

@@ -17,7 +17,12 @@
 
 **GameMatch** somete toda la base de código (**9,2k líneas** en Kotlin y XML) a inspección estática continua mediante **SonarQube**, superando satisfactoriamente todas las condiciones del **Quality Gate (`Passed`)**:
 
-![Estado del Quality Gate en SonarQube](images/sonarqube-overview.png)
+<p align="center">
+  <img src="../readme_media/images/sonarqube-overview_part1.png" alt="Estado del Quality Gate en SonarQube en vista general" width="800">
+</p>
+<p align="center">
+  <img src="../readme_media/images/sonarqube-overview_part2.png" alt="Estado del Quality Gate en SonarQube en vista concreta" width="800">
+</p>
 
 | Indicador SonarQube | Resultado Obtenido | Calificación | Interpretación Técnica |
 | :--- | :---: | :---: | :--- |
@@ -35,7 +40,9 @@
 
 Tras ejecutar `./gradlew testDebugUnitTest jacocoTestReport`, **JaCoCo** genera los informes detallados en XML (consumido por SonarQube) y HTML (`app/build/reports/jacoco/jacocoTestReport/html/index.html`):
 
-![Informe de Cobertura por Paquete en JaCoCo](images/jacoco-report.png)
+<p align="center">
+  <img src="../readme_media/images/jacoco-report.png" alt="Informe de Cobertura por Paquete en JaCoCo" width="800">
+</p>
 
 ### Resumen Global (`app`)
 
@@ -168,7 +175,7 @@ docker run -d --name sonarqube -p 9000:9000 sonarqube:lts-community
 | Regla JUnit4 para corrutinas (`UnconfinedTestDispatcher`) | [`MainDispatcherRule.kt`](../app/src/test/java/com/pamn/gamematch/ui/MainDispatcherRule.kt) |
 | Suite de tests unitarios JVM (22 clases, 98 tests) | [`app/src/test/java/com/pamn/gamematch/`](../app/src/test/java/com/pamn/gamematch/) |
 | Suite de tests instrumentados Room (`GameDaoTest`) | [`app/src/androidTest/java/com/pamn/gamematch/data/local/GameDaoTest.kt`](../app/src/androidTest/java/com/pamn/gamematch/data/local/GameDaoTest.kt) |
-| Capturas de auditoría SonarQube y JaCoCo | `docs/images/sonarqube-overview.png`, `docs/images/jacoco-report.png` |
+| Capturas de auditoría SonarQube y JaCoCo | `readme_media/images/sonarqube-overview_part1.png`, `readme_media/images/sonarqube-overview_part2.png`, `readme_media/images/jacoco-report.png` |
 
 ---
 
@@ -181,3 +188,4 @@ docker run -d --name sonarqube -p 9000:9000 sonarqube:lts-community
 * [04 - Patrones de Diseño y Algoritmos →](./04-patrones-de-diseno-y-algoritmos.md)
 * [06 - DevOps, GitHub Actions y Despliegue →](./06-devops-github-actions-y-despliegue.md)
 * [07 - Interfaz, Accesibilidad y Gestión de Errores →](./07-interfaz-accesibilidad-y-gestion-errores.md)
+* [08 - Desarrollo Asistido por Agentes →](./08-desarrollo-asistido-por-agentes.md)

@@ -295,18 +295,18 @@ IGDB_CLIENT_SECRET=tu_igdb_client_secret
 # 1. Compilar el APK de depuración (genera app/build/outputs/apk/debug/app-debug.apk)
 ./gradlew assembleDebug
 
-# 2. Ejecutar la suite completa de tests unitarios (JUnit 4 + MockK)
+# 2. Ejecutar la suite completa de tests unitarios (JUnit 4 + MockK), en total son 103 tests
 ./gradlew testDebugUnitTest
 
 # 3. Ejecutar tests instrumentados de Room (requiere emulador o dispositivo conectado)
 ./gradlew connectedDebugAndroidTest
 
 # 4. Generar informe de cobertura de código con JaCoCo
-#    Salida HTML: app/build/reports/jacoco/jacocoTestReport/html/index.html
+#    Salida HTML: "GameMatch\app\build\reports\jacoco\jacocoTestReport\html\index.html"
 ./gradlew testDebugUnitTest jacocoTestReport
 
 # 5. Ejecutar análisis estático completo en SonarQube local (http://localhost:9000)
-./gradlew testDebugUnitTest jacocoTestReport sonar -Dsonar.token=<TU_TOKEN_SONAR>
+.\gradlew.bat sonar --no-daemon --no-configuration-cache "-Dsonar.login=<TU_TOKEN_SONAR>"
 ```
 
 ---
@@ -439,6 +439,7 @@ Para profundizar en las decisiones de diseño, diagramas de secuencia, fragmento
 | **05** | [**Calidad, SonarQube y Testing**](./docs/05-calidad-sonarqube-y-testing.md) | Reglas de calidad (0 archivos > 250 líneas), configuración de JaCoCo en Gradle, ejecución de SonarQube en Docker y detalle de la suite de pruebas con MockK. |
 | **06** | [**DevOps, GitHub Actions y Despliegue**](./docs/06-devops-github-actions-y-despliegue.md) | Pipeline de integración continua (`.github/workflows/android-ci.yml`), gestión segura de secretos, artefactos publicados y generación del APK. |
 | **07** | [**Interfaz, Accesibilidad y Gestión de Errores**](./docs/07-interfaz-accesibilidad-y-gestion-errores.md) | Sistema de diseño Material 3, internacionalización dinámica (`LocaleManager` + `values-en`), accesibilidad y manejo centralizado de estados de carga y error (`UiText`). |
+| **08** | [**Desarrollo Asistido por Agentes (SDD)**](./docs/08-desarrollo-asistido-por-agentes.md) | Metodología *Spec-Driven Development* con Antigravity, contexto en `AGENTS.md` / `.opencode/`, historial `.specs/` y verificación en SonarQube. |
 
 ---
 

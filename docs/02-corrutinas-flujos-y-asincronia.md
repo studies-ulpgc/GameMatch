@@ -263,3 +263,4 @@ fun loadSteamPrice_success_usesSteamPriceOrFallsBackToDefault() = runTest {
 * [05 - Calidad, SonarQube y Testing →](./05-calidad-sonarqube-y-testing.md)
 * [06 - DevOps, GitHub Actions y Despliegue →](./06-devops-github-actions-y-despliegue.md)
 * [07 - Interfaz, Accesibilidad y Gestión de Errores →](./07-interfaz-accesibilidad-y-gestion-errores.md)
+* [08 - Desarrollo Asistido por Agentes →](./08-desarrollo-asistido-por-agentes.md)
