@@ -22,25 +22,42 @@ Siguiendo las recomendaciones oficiales de Android, los `ViewModel` lanzan sus c
 - **Firebase SDK (`kotlinx-coroutines-play-services`):** Las tareas asíncronas de Firestore y Auth se suspenden sin bloqueo mediante `.await()` o se resuelven mediante callbacks asíncronos gestionados por los hilos de trabajo del SDK de Google Play Services.
 
 ```mermaid
+---
+config:
+  flowchart:
+    curve: basis
+    rankSpacing: 55
+    nodeSpacing: 35
+    diagramPadding: 15
+---
 flowchart TD
     subgraph MAIN ["HILO PRINCIPAL (Main / UI Thread)"]
         direction LR
-        Comp["Composable"]
-        State["StateFlow&lt;UiState&gt; (Thread-Safe)"]
-        VM["ViewModel (viewModelScope.launch)"]
-
-        State -- "collectAsState()" --> Comp
-        VM -- "_uiState.update { ... }" --> State
+        VM["ViewModel<br/>(viewModelScope.launch)"] -- "_uiState.update { ... }" --> State["StateFlow&lt;UiState&gt;<br/>(Thread-Safe)"]
+        State -- "collectAsState()" --> Comp["Composable"]
     end
 
     subgraph BG ["HILOS DE FONDO (OkHttp / Room / Play Services)"]
-        direction LR
-        Retro["Retrofit suspend funs"] --> OkHttp["OkHttp Dispatcher Pool<br/>(IGDB / Steam)"]
-        Room["Room DAO suspend funs"] --> RoomExec["Room Query Executor<br/>(SQLite local)"]
-        Fire["Firestore Tasks"] --> Task["Task.await() /<br/>Callbacks asíncronos"]
+        direction TB
+        subgraph R1 [" "]
+            direction LR
+            Retro["Retrofit suspend funs"] --> OkHttp["OkHttp Dispatcher Pool<br/>(IGDB / Steam)"]
+        end
+        subgraph R2 [" "]
+            direction LR
+            Room["Room DAO suspend funs"] --> RoomExec["Room Query Executor<br/>(SQLite local)"]
+        end
+        subgraph R3 [" "]
+            direction LR
+            Fire["Firestore Tasks"] --> Task["Task.await() /<br/>Callbacks asíncronos"]
+        end
     end
 
-    VM <-- "Suspensión no bloqueante (Main-Safe)" --> BG
+    MAIN <-- "Suspensión no bloqueante (Main-Safe)" --> BG
+
+    style R1 fill:transparent,stroke:transparent
+    style R2 fill:transparent,stroke:transparent
+    style R3 fill:transparent,stroke:transparent
 ```
 
 > **Garantía frente a fugas de memoria (*Memory Leaks*):** En todo el proyecto se evita el uso de `GlobalScope`. Toda corrutina lanzada desde la capa de presentación pertenece a `viewModelScope`, cancelándose automáticamente cuando el `ViewModel` es destruido (`onCleared()`).

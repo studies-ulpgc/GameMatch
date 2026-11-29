@@ -23,6 +23,14 @@ El diseño de la arquitectura responde a tres objetivos clave de ingeniería del
 3. **Inyección de Dependencias Manual y Explícita:** En lugar de introducir complejidad oculta mediante generación de código (como Hilt o Dagger), se emplea el patrón *Service Locator / DI Container* explícito (`AppContainer`), facilitando la trazabilidad completa del grafo de dependencias y el *mocking* en pruebas unitarias.
 
 ```mermaid
+---
+config:
+  flowchart:
+    curve: basis
+    rankSpacing: 65
+    nodeSpacing: 35
+    diagramPadding: 20
+---
 flowchart TD
     subgraph UI ["CAPA DE PRESENTACIÓN (UI)"]
         direction LR
@@ -35,16 +43,28 @@ flowchart TD
     end
 
     subgraph DATA ["CAPA DE DATOS Y DOMINIO (DATA)"]
-        direction LR
-        Container["AppContainer"] --> Repos["Repositories<br/>(Auth, Game, Community, Settings)"]
-        Repos <--> Room["Local: Room<br/>(AppDatabase / GameDao)"]
-        Repos <--> Firebase["Cloud: Firebase Auth<br/>& Cloud Firestore"]
-        Repos <--> Retrofit["Remote: Retrofit<br/>(IGDB API v4, Twitch, Steam)"]
+        direction TB
+        subgraph D_TOP [" "]
+            direction LR
+            Container["AppContainer"] --> Repos["Repositories<br/>(Auth, Game, Community, Settings)"]
+        end
+        subgraph D_SOURCES [" "]
+            direction LR
+            Room["Local: Room<br/>(AppDatabase / GameDao)"]
+            Firebase["Cloud: Firebase Auth<br/>&amp; Cloud Firestore"]
+            Retrofit["Remote: Retrofit<br/>(IGDB API v4, Twitch, Steam)"]
+        end
+        Repos <--> Room
+        Repos <--> Firebase
+        Repos <--> Retrofit
     end
 
-    Screens -- "Eventos de usuario" --> VMs
-    VMs -- "collectAsState() / collectAsStateWithLifecycle()<br/>(Observación reactiva de StateFlow&lt;UiState&gt;)" --> Screens
-    VMs <-- "Llamadas suspend / Flow (IO)" --> Repos
+    UI -- "Eventos de usuario" --> VM
+    VM -- "collectAsStateWithLifecycle()<br/>(StateFlow&lt;UiState&gt;)" --> UI
+    VM <-- "Llamadas suspend / Flow (IO)" --> DATA
+
+    style D_TOP fill:transparent,stroke:transparent
+    style D_SOURCES fill:transparent,stroke:transparent
 ```
 
 ---
@@ -178,10 +198,10 @@ En [`MainActivity.kt`](../app/src/main/java/com/pamn/gamematch/MainActivity.kt) 
 ```mermaid
 flowchart TD
     Start["Arranque: MainActivity<br/>authRepository.currentUser != null?"]
-    Login["&quot;login&quot;<br/>(LoginScreen)"]
-    Signup["&quot;signup&quot;<br/>(SignUpScreen)"]
-    Onboarding["&quot;onboarding&quot;<br/>(OnboardingScreen)"]
-    Main["&quot;main&quot; --> MainContainerScreen<br/>(Scaffold + NavigationBar con 5 Tabs)"]
+    Login["'login'<br/>(LoginScreen)"]
+    Signup["'signup'<br/>(SignUpScreen)"]
+    Onboarding["'onboarding'<br/>(OnboardingScreen)"]
+    Main["'main' --> MainContainerScreen<br/>(Scaffold + NavigationBar con 5 Tabs)"]
 
     Start -- "NO" --> Login
     Start -- "SÍ" --> Main

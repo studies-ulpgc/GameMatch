@@ -20,6 +20,14 @@
 En [`GameRepository.kt`](../app/src/main/java/com/pamn/gamematch/data/repository/GameRepository.kt), la recuperación del catálogo (`getGamesCatalog`) implementa una estrategia **Cache-First con TTL de 24 horas y respaldo multinivel (*Offline Fallback*)**:
 
 ```mermaid
+---
+config:
+  flowchart:
+    curve: basis
+    rankSpacing: 50
+    nodeSpacing: 35
+    diagramPadding: 15
+---
 flowchart TD
     Start(["getGamesCatalog(page, pageSize, searchQuery, genres)"]) --> Step1["1. Leer caché local Room (gameDao)"]
     Step1 --> CheckCache{"¿Hay registros y<br/>(now - max(cachedAt)) &lt;= 24h?"}

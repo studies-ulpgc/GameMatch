@@ -316,6 +316,13 @@ IGDB_CLIENT_SECRET=tu_igdb_client_secret
 GameMatch implementa **MVVM (Model-View-ViewModel)** con separación estricta en tres capas (**UI**, **Domain/Model**, **Data**) e inyección de dependencias manual mediante [`AppContainer.kt`](./app/src/main/java/com/pamn/gamematch/data/container/AppContainer.kt) y [`AppViewModelProvider.kt`](./app/src/main/java/com/pamn/gamematch/ui/AppViewModelProvider.kt).
 
 ```mermaid
+---
+config:
+  flowchart:
+    curve: basis
+    rankSpacing: 90
+    nodeSpacing: 40
+---
 flowchart LR
     UI["UI (Jetpack Compose)"] -->|"Eventos de usuario"| VM["ViewModel (StateFlow&lt;UiState&gt;)"]
     VM -->|"collectAsStateWithLifecycle()"| UI
@@ -323,6 +330,7 @@ flowchart LR
     REPO <--> ROOM["Room (AppDatabase / GameDao)"]
     REPO <--> FIRE["Cloud Firestore &amp; Firebase Auth"]
     REPO <--> RETRO["Retrofit (IGDB, Twitch, Steam)"]
+
 ```
 
 ### Árbol Completo de Archivos del Proyecto
