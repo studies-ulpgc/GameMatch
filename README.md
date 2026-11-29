@@ -320,17 +320,16 @@ GameMatch implementa **MVVM (Model-View-ViewModel)** con separación estricta en
 config:
   flowchart:
     curve: basis
-    rankSpacing: 90
-    nodeSpacing: 40
+    rankSpacing: 160
+    nodeSpacing: 50
 ---
 flowchart LR
-    UI["UI (Jetpack Compose)"] -->|"Eventos de usuario"| VM["ViewModel (StateFlow&lt;UiState&gt;)"]
-    VM -->|"collectAsStateWithLifecycle()"| UI
-    VM --> REPO["Repository (Fuente Única de Verdad)"]
-    REPO <--> ROOM["Room (AppDatabase / GameDao)"]
-    REPO <--> FIRE["Cloud Firestore &amp; Firebase Auth"]
-    REPO <--> RETRO["Retrofit (IGDB, Twitch, Steam)"]
-
+   UI["UI (Jetpack Compose)"] -->|"Eventos de<br/>usuario"| VM["ViewModel<br/>(StateFlow&lt;UiState&gt;)"]
+   VM -->|"collectAsState<br/>WithLifecycle()"| UI
+   VM --> REPO["Repository<br/>(Fuente Única de Verdad)"]
+   REPO <--> ROOM["Room<br/>(AppDatabase / GameDao)"]
+   REPO <--> FIRE["Cloud Firestore &amp;<br/>Firebase Auth"]
+   REPO <--> RETRO["Retrofit<br/>(IGDB, Twitch, Steam)"]
 ```
 
 ### Árbol Completo de Archivos del Proyecto
