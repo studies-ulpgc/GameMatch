@@ -20,6 +20,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pamn.gamematch.data.model.Game
 import com.pamn.gamematch.ui.AppViewModelProvider
 import com.pamn.gamematch.ui.detail.GameDetailModal
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 
 @Composable
 fun SwipeScreen(
@@ -66,8 +68,13 @@ fun SwipeScreenContent(
 ) {
     val currentGame = uiState.gameList.firstOrNull()
     val nextGame = uiState.gameList.getOrNull(1)
-    val bgScale = 0.90f + (uiState.dragProgress * 0.10f)
-    val overlayAlpha = (0.85f - (uiState.dragProgress * 0.85f)).coerceIn(0f, 0.85f)
+    val animatedProgress by animateFloatAsState(
+        targetValue = uiState.dragProgress,
+        animationSpec = tween(durationMillis = 380),
+        label = "bgCardReveal"
+    )
+    val bgScale = 0.86f + (animatedProgress * 0.14f)
+    val overlayAlpha = (0.92f * (1f - animatedProgress)).coerceIn(0f, 0.92f)
 
     Box(
         modifier = Modifier

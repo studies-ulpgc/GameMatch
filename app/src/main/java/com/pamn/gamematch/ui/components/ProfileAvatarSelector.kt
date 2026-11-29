@@ -1,5 +1,6 @@
 package com.pamn.gamematch.ui.components
 
+import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -16,8 +17,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import java.io.File
 
 @Composable
 fun ProfileAvatar(
@@ -64,6 +67,7 @@ fun AvatarSelectionDialog(
     onDismiss: () -> Unit,
     onAvatarSelected: (String) -> Unit
 ) {
+    val context = LocalContext.current
     val defaultAvatars = listOf(
         "https://api.dicebear.com/7.x/bottts/png?seed=Gamer1",
         "https://api.dicebear.com/7.x/bottts/png?seed=Gamer2",
@@ -75,7 +79,8 @@ fun AvatarSelectionDialog(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         uri?.let {
-            onAvatarSelected(it.toString())
+            val savedUri = copyUriToInternalStorage(context, it)
+            onAvatarSelected(savedUri ?: it.toString())
             onDismiss()
         }
     }
@@ -130,4 +135,14 @@ fun AvatarSelectionDialog(
             }
         }
     )
+}
+
+private fun copyUriToInternalStorage(context: Context, sourceUri: Uri): String? {
+    return runCatching {
+        val destFile = File(context.filesDir, "avatar_${System.currentTimeMillis()}.jpg")
+        context.contentResolver.openInputStream(sourceUri)?.use { input ->
+            destFile.outputStream().use { output -> input.copyTo(output) }
+        }
+        Uri.fromFile(destFile).toString()
+    }.getOrNull()
 }

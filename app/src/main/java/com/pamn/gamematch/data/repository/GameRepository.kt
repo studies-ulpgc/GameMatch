@@ -163,7 +163,10 @@ class GameRepository(
 
         db.collection("users").document(userId).get()
             .addOnSuccessListener { doc ->
-                val ids = (doc.get("likedGames") as? List<*>)?.filterIsInstance<String>() ?: emptyList()
+                val ids = (doc.get("likedGames") as? List<*>)
+                    ?.filterIsInstance<String>()
+                    ?.reversed()
+                    ?: emptyList()
                 onResult(Result.success(ids))
             }
             .addOnFailureListener { onResult(Result.failure(it)) }
@@ -183,8 +186,21 @@ class GameRepository(
 
     fun saveUserPreferences(userModel: User, onResult: (Boolean) -> Unit) {
         val currentUser = auth.currentUser ?: return onResult(false)
+        val profileUpdates = hashMapOf<String, Any>(
+            "uid" to currentUser.uid,
+            "email" to userModel.email,
+            "username" to userModel.username,
+            "preferredGenres" to userModel.preferredGenres,
+            "minPrice" to userModel.minPrice,
+            "maxPrice" to userModel.maxPrice,
+            "onlyReleased" to userModel.onlyReleased,
+            "birthYear" to userModel.birthYear,
+            "isDarkMode" to userModel.isDarkMode,
+            "language" to userModel.language,
+            "profilePictureUrl" to userModel.profilePictureUrl
+        )
         db.collection("users").document(currentUser.uid)
-            .set(userModel, SetOptions.merge())
+            .set(profileUpdates, SetOptions.merge())
             .addOnSuccessListener { onResult(true) }
             .addOnFailureListener { onResult(false) }
     }
