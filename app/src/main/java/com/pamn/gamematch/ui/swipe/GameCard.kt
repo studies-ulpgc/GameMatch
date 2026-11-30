@@ -1,5 +1,10 @@
 package com.pamn.gamematch.ui.swipe
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
@@ -19,9 +24,12 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.pamn.gamematch.data.model.Game
+import com.pamn.gamematch.ui.theme.LikeColor
 import com.pamn.gamematch.ui.theme.SteamAccentBlue
 import com.pamn.gamematch.ui.theme.UnreleasedBadgeColor
 import com.pamn.gamematch.utils.GenreUtils
+import kotlinx.coroutines.launch
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 @Composable
@@ -29,6 +37,7 @@ fun GameCard(
     game: Game,
     overlayAlpha: Float = 0f,
     compact: Boolean = false,
+    swipeEnabled: Boolean = !compact,
     onSwipeLeft: () -> Unit = {},
     onSwipeRight: () -> Unit = {},
     onDragProgress: (Float) -> Unit = {},
@@ -36,41 +45,56 @@ fun GameCard(
 ) {
     val bgColor = MaterialTheme.colorScheme.background
     val textColor = MaterialTheme.colorScheme.onBackground
+    val coroutineScope = rememberCoroutineScope()
+    val offsetX = remember(game.id) { Animatable(0f) }
 
-    var offsetX by remember { mutableFloatStateOf(0f) }
-
-    // Ángulo de inclinación suave según el arrastre
-    val rotation = (offsetX / 600f) * 15f
-
+    val rotation = (offsetX.value / 550f) * 14f
+    val arcOffsetY = abs(offsetX.value) * 0.06f
+    val swipeRatio = (offsetX.value / 260f).coerceIn(-1f, 1f)
     val priceBadgeText = com.pamn.gamematch.ui.components.priceLabel(game.price)
 
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .offset { IntOffset(offsetX.roundToInt(), 0) }
-            .graphicsLayer {
-                rotationZ = rotation
-            }
+    val swipeModifier = if (swipeEnabled) {
+        Modifier
+            .offset { IntOffset(offsetX.value.roundToInt(), arcOffsetY.roundToInt()) }
+            .graphicsLayer { rotationZ = rotation }
             .pointerInput(game.id) {
                 detectHorizontalDragGestures(
                     onDragEnd = {
-                        if (offsetX > 120f) {
-                            onSwipeRight()
-                        } else if (offsetX < -120f) {
-                            onSwipeLeft()
+                        coroutineScope.launch {
+                            when {
+                                offsetX.value > 110f -> {
+                                    onDragProgress(1f)
+                                    offsetX.animateTo(1200f, tween(280, easing = FastOutSlowInEasing))
+                                    onSwipeRight()
+                                    onDragProgress(0f)
+                                }
+                                offsetX.value < -110f -> {
+                                    onDragProgress(1f)
+                                    offsetX.animateTo(-1200f, tween(280, easing = FastOutSlowInEasing))
+                                    onSwipeLeft()
+                                    onDragProgress(0f)
+                                }
+                                else -> {
+                                    offsetX.animateTo(0f, spring(dampingRatio = 0.75f, stiffness = Spring.StiffnessMedium))
+                                    onDragProgress(0f)
+                                }
+                            }
                         }
-                        offsetX = 0f
-                        onDragProgress(0f)
                     },
                     onHorizontalDrag = { change, dragAmount ->
                         change.consume()
-                        offsetX += dragAmount
-                        val progress = (kotlin.math.abs(offsetX) / 300f).coerceIn(0f, 1f)
-                        onDragProgress(progress)
+                        coroutineScope.launch {
+                            offsetX.snapTo(offsetX.value + dragAmount)
+                            onDragProgress((abs(offsetX.value) / 240f).coerceIn(0f, 1f))
+                        }
                     }
                 )
             }
-    ) {
+    } else {
+        Modifier
+    }
+
+    Box(modifier = modifier.fillMaxSize().then(swipeModifier)) {
         AsyncImage(
             model = if (game.imageUrl.isBlank()) "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" else game.imageUrl,
             contentDescription = game.title,
@@ -78,34 +102,39 @@ fun GameCard(
             modifier = Modifier.fillMaxSize()
         )
 
-        // Capa de velo negro más intensa que se desvanece al acercarse al centro
+        if (swipeRatio > 0f) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(LikeColor.copy(alpha = swipeRatio * 0.18f))
+            )
+        }
+
         if (overlayAlpha > 0f) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = overlayAlpha))
+                    .background(bgColor.copy(alpha = overlayAlpha))
             )
         }
 
-        // Degradado inferior para legibilidad del texto
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight(if (compact) 0.7f else 0.55f)
+                .fillMaxHeight(if (compact) 0.72f else 0.62f)
                 .align(Alignment.BottomCenter)
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
                             Color.Transparent,
-                            bgColor.copy(alpha = 0.65f),
-                            bgColor.copy(alpha = 0.95f),
+                            bgColor.copy(alpha = 0.35f),
+                            bgColor.copy(alpha = 0.85f),
                             bgColor
                         )
                     )
                 )
         )
 
-        // Título y detalles
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -126,7 +155,7 @@ fun GameCard(
             Text(
                 text = GenreUtils.getLocalizedGenre(game.genre),
                 style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium,
-                color = textColor.copy(alpha = 0.8f),
+                color = textColor.copy(alpha = 0.82f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )

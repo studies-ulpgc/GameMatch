@@ -1,11 +1,13 @@
 package com.pamn.gamematch.ui.favorites
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -71,6 +73,7 @@ fun FavoritesScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets(0.dp),
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
         Column(
@@ -180,41 +183,37 @@ private fun FavoriteGameGridCard(
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(8.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            // Botón Info (ℹ️) - literal el mismo componente de Swipe
-            IconButton(
-                onClick = onShowInfo,
+            Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(36.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
-                        shape = CircleShape
-                    )
+                    .size(30.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.88f))
+                    .clickable(onClick = onShowInfo)
             ) {
                 Icon(
                     imageVector = Icons.Default.Info,
-                    contentDescription = androidx.compose.ui.res.stringResource(com.pamn.gamematch.R.string.favorites_info),
+                    contentDescription = stringResource(R.string.favorites_info),
                     tint = SteamAccentBlue,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(16.dp)
                 )
             }
 
-            // Botón Favorito (❤️) - quitar de favoritos
-            IconButton(
-                onClick = onRemove,
+            Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(36.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
-                        shape = CircleShape
-                    )
+                    .size(30.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.88f))
+                    .clickable(onClick = onRemove)
             ) {
                 Icon(
                     imageVector = Icons.Filled.Favorite,
-                    contentDescription = androidx.compose.ui.res.stringResource(com.pamn.gamematch.R.string.favorites_remove),
+                    contentDescription = stringResource(R.string.favorites_remove),
                     tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(16.dp)
                 )
             }
         }

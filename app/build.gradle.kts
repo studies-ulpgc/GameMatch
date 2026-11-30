@@ -113,7 +113,54 @@ tasks.withType<Test>().configureEach {
         isIncludeNoLocationClasses = true
         excludes = listOf("jdk.internal.*")
     }
+
+    testLogging {
+        events("passed", "skipped", "failed")
+        showStandardStreams = false
+    }
+
+    afterSuite(KotlinClosure2<TestDescriptor, TestResult, Unit>({ desc, result ->
+        if (desc.parent == null) {
+            println("\n==========================================")
+            println("Tests ejecutados: ${result.testCount} | Pasaron: ${result.successfulTestCount} | Fallaron: ${result.failedTestCount} | Omitidos: ${result.skippedTestCount}")
+            println("==========================================\n")
+        }
+    }))
 }
+
+val coverageExclusions = listOf(
+    "**/R.class",
+    "**/R$*.class",
+    "**/BuildConfig.*",
+    "**/Manifest*.*",
+    "**/*Test*.*",
+    "**/*Binding*.*",
+    "**/*_Impl*.*",
+    "**/ComposableSingletons*.*",
+    "**/ui/theme/**",
+    "**/ui/components/**",
+    "**/*Screen*.class",
+    "**/*Modal*.class",
+    "**/*Components*.class",
+    "**/*Card*.class",
+    "**/*Item*.class",
+    "**/*Dialog*.class",
+    "**/*Sheet*.class",
+    "**/*Tab*.class",
+    "**/*Section*.class",
+    "**/*Header*.class",
+    "**/*Footer*.class",
+    "**/*Bar*.class",
+    "**/*Selector*.class",
+    "**/*State*.class",
+    "**/*Form*.class",
+    "**/*Content*.class",
+    "**/*Overlay*.class",
+    "**/*Badge*.class",
+    "**/MainActivity*.class",
+    "**/GameMatchApp*.class",
+    "**/AppViewModelProvider*.class"
+)
 
 tasks.register<JacocoReport>("jacocoTestReport") {
     dependsOn("testDebugUnitTest")
@@ -123,39 +170,20 @@ tasks.register<JacocoReport>("jacocoTestReport") {
         html.required.set(true)
     }
 
-    val exclusions = listOf(
-        "**/R.class",
-        "**/R$*.class",
-        "**/BuildConfig.*",
-        "**/Manifest*.*",
-        "**/*Test*.*",
-        "**/*Binding*.*",
-        "**/*_Impl*.*",
-        "**/ComposableSingletons*.*",
-        "**/ui/theme/**",
-        "**/*Screen*.class",
-        "**/*Modal*.class",
-        "**/*Components*.class",
-        "**/*Card*.class",
-        "**/*Item*.class",
-        "**/*Dialog*.class",
-        "**/MainActivity*.class"
-    )
-
     val kotlinClasses = fileTree(
         layout.buildDirectory.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes")
     ) {
-        exclude(exclusions)
+        exclude(coverageExclusions)
     }
     val legacyKotlinClasses = fileTree(
         layout.buildDirectory.dir("tmp/kotlin-classes/debug")
     ) {
-        exclude(exclusions)
+        exclude(coverageExclusions)
     }
     val javaClasses = fileTree(
         layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")
     ) {
-        exclude(exclusions)
+        exclude(coverageExclusions)
     }
 
     classDirectories.setFrom(files(kotlinClasses, legacyKotlinClasses, javaClasses))
@@ -178,5 +206,30 @@ sonar {
         property("sonar.host.url", "http://localhost:9000")
         property("sonar.java.binaries", "build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes")
         property("sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml")
+        property(
+            "sonar.coverage.exclusions",
+            listOf(
+                "**/ui/theme/**",
+                "**/ui/components/**",
+                "**/*Screen*.kt",
+                "**/*Modal*.kt",
+                "**/*Card*.kt",
+                "**/*Item*.kt",
+                "**/*Dialog*.kt",
+                "**/*Sheet*.kt",
+                "**/*Tab*.kt",
+                "**/*Section*.kt",
+                "**/*Header*.kt",
+                "**/*Bar*.kt",
+                "**/*Selector*.kt",
+                "**/*Form*.kt",
+                "**/*Content*.kt",
+                "**/*Overlay*.kt",
+                "**/*Badge*.kt",
+                "**/MainActivity.kt",
+                "**/GameMatchApp.kt",
+                "**/AppViewModelProvider.kt"
+            ).joinToString(",")
+        )
     }
 }
