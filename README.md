@@ -82,8 +82,6 @@ A continuación se presentan las demostraciones grabadas de cada módulo funcion
 
 Flujo completo de alta de un nuevo usuario y configuración inicial de sus preferencias de juego.
 
-<!-- SUSTITUIR ESTE COMENTARIO ARRASTRANDO readme_media/demos/01_signup_onboarding.mp4 EN GITHUB -->
-
 <details>
 <summary> Ver GIF de respaldo y descarga MP4 (Sign Up & Onboarding)</summary>
 <br>
@@ -106,8 +104,6 @@ Flujo completo de alta de un nuevo usuario y configuración inicial de sus prefe
 
 Demostración de autenticación de usuarios registrados y tratamiento controlado de errores de entrada o credenciales inválidas.
 
-<!-- SUSTITUIR ESTE COMENTARIO ARRASTRANDO readme_media/demos/02_login_error_handling.mp4 EN GITHUB -->
-
 <details>
 <summary> Ver GIF de respaldo y descarga MP4 (Login y Control de Errores)</summary>
 <br>
@@ -128,8 +124,6 @@ Demostración de autenticación de usuarios registrados y tratamiento controlado
 ### 2.3. Catálogo (Discover), Filtros y Ficha de Detalle
 
 Exploración del catálogo sincronizado desde IGDB, aplicación combinada de filtros y consulta de la ficha detallada de un título.
-
-<!-- SUSTITUIR ESTE COMENTARIO ARRASTRANDO readme_media/demos/03_discover_detail.mp4 EN GITHUB -->
 
 <details>
 <summary> Ver GIF de respaldo y descarga MP4 (Discover y Detalle de Juego)</summary>
@@ -153,8 +147,6 @@ Exploración del catálogo sincronizado desde IGDB, aplicación combinada de fil
 
 Interfaz basada en tarjetas deslizables que prioriza videojuegos según el perfil del jugador.
 
-<!-- SUSTITUIR ESTE COMENTARIO ARRASTRANDO readme_media/demos/04_swipe_recommendations.mp4 EN GITHUB -->
-
 <details>
 <summary> Ver GIF de respaldo y descarga MP4 (Modo Swipe)</summary>
 <br>
@@ -175,8 +167,6 @@ Interfaz basada en tarjetas deslizables que prioriza videojuegos según el perfi
 ### 2.5. Favoritos y Persistencia Offline con Room
 
 Gestión de la biblioteca personal de favoritos y demostración de resiliencia sin conexión a Internet.
-
-<!-- SUSTITUIR ESTE COMENTARIO ARRASTRANDO readme_media/demos/05_favorites_offline.mp4 EN GITHUB -->
 
 <details>
 <summary> Ver GIF de respaldo y descarga MP4 (Favoritos y Caché Offline)</summary>
@@ -199,8 +189,6 @@ Gestión de la biblioteca personal de favoritos y demostración de resiliencia s
 
 Módulo social para organizar partidas en grupo y descubrir usuarios con intereses similares.
 
-<!-- SUSTITUIR ESTE COMENTARIO ARRASTRANDO readme_media/demos/06_community_rooms_matches.mp4 EN GITHUB -->
-
 <details>
 <summary> Ver GIF de respaldo y descarga MP4 (Comunidad: Salas y Matches)</summary>
 <br>
@@ -221,8 +209,6 @@ Módulo social para organizar partidas en grupo y descubrir usuarios con interes
 ### 2.7. Perfil, Tema Dinámico (Claro/Oscuro) e Internacionalización (ES/EN)
 
 Personalización de la cuenta de usuario, cambio de apariencia visual y soporte bilingüe en tiempo real.
-
-<!-- SUSTITUIR ESTE COMENTARIO ARRASTRANDO readme_media/demos/07_profile_theme_language.mp4 EN GITHUB -->
 
 <details>
 <summary> Ver GIF de respaldo y descarga MP4 (Perfil, Tema e Idioma)</summary>
