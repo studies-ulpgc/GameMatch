@@ -9,7 +9,8 @@
 4. [Sistema de Diseño Material 3, Tokens Semánticos y Edge-to-Edge](#4-sistema-de-diseño-material-3-tokens-semánticos-y-edge-to-edge)
 5. [Análisis Estático Local con SonarQube y Docker](#5-análisis-estático-local-con-sonarqube-y-docker)
 6. [Compilación y Despliegue Local del APK](#6-compilación-y-despliegue-local-del-apk)
-7. [Tabla de Trazabilidad en el Código Fuente](#7-tabla-de-trazabilidad-en-el-código-fuente)
+7. [Automatización Móvil con Fastlane y Pipeline en Jenkins](#7-automatización-móvil-con-fastlane-y-pipeline-en-jenkins)
+8. [Tabla de Trazabilidad en el Código Fuente](#8-tabla-de-trazabilidad-en-el-código-fuente)
 
 ---
 
@@ -140,7 +141,22 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ---
 
-## 7. Tabla de Trazabilidad en el Código Fuente
+## 7. Automatización Móvil con Fastlane y Pipeline en Jenkins
+
+Para desacoplar los comandos de construcción del proveedor CI/CD y facilitar la ejecución tanto en entornos en la nube como autoalojados, se han incorporado dos capas adicionales de automatización:
+
+* **Fastlane (`fastlane/Appfile` y `fastlane/Fastfile`):** Encapsula las tareas recurrentes de Gradle en tres *lanes* reutilizables:
+    * `fastlane test`: Ejecuta los tests unitarios JVM (`testDebugUnitTest`), el informe de cobertura (`jacocoTestReport`) y el análisis estático de Android (`lintDebug`).
+    * `fastlane sonar`: Lanza la suite de tests junto con la auditoría de calidad en SonarQube.
+    * `fastlane build_demo`: Genera el artefacto instalable `app-debug.apk`.
+* **Jenkins (`Jenkinsfile`):** Pipeline declarativo multirrama (*Multibranch Pipeline*) validado en contenedor Docker con Android SDK (`SDK 35`), estructurado en cinco etapas (`Checkout`, `Preparar entorno`, `Tests y Cobertura (JaCoCo)`, `Análisis Estático (SonarQube)` con verificación condicional del servidor y `Empaquetar APK Demo` con archivado del binario resultante).
+
+![Ejecución exitosa del pipeline en Jenkins](../readme_media/images/jenkins-pipeline-success_part1.png)
+![Ejecución exitosa del pipeline en Jenkins dentro de develop](../readme_media/images/jenkins-pipeline-success_part2.png)
+
+---
+
+## 8. Tabla de Trazabilidad en el Código Fuente
 
 | Componente / Configuración | Fichero en el Repositorio | Líneas Clave |
 | :--- | :--- | :---: |

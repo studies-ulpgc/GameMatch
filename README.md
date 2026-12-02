@@ -323,6 +323,8 @@ flowchart LR
 <pre><b>GameMatch/</b>
 ├── <a href="./.github/workflows/android-ci.yml">.github/workflows/android-ci.yml</a>               # Pipeline CI/CD (Tests, JaCoCo, Lint y APK)
 ├── <a href="./docs/">docs/</a>                                          # Documentación técnica detallada por bloques
+├── <a href="./fastlane/">fastlane/</a>                             # Automatización móvil (Appfile y Fastfile: lanes test, sonar, build_demo)
+├── <a href="./Jenkinsfile">Jenkinsfile</a>                           # Pipeline declarativo multi-etapa para Jenkins (tests, SonarQube y APK)
 ├── <a href="./readme_media/">readme_media/</a>                                  # Recursos multimedia (escudo ULPGC, vídeos y GIFs)
 ├── <a href="./build.gradle.kts">build.gradle.kts</a>                               # Configuración raíz de Gradle y plugin SonarQube
 ├── <a href="./local.properties.example">local.properties.example</a>                       # Plantilla de configuración de claves API
