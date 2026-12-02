@@ -26,6 +26,14 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Set up Ruby for Fastlane
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+
+      - name: Install Fastlane
+        run: gem install fastlane -N
+
       - name: Create dummy local.properties
         run: |
           cat <<'EOF' > local.properties
@@ -33,10 +41,11 @@ jobs:
           IGDB_CLIENT_SECRET=dummy_secret
           EOF
 
-      - name: Run unit tests, JaCoCo, Lint and debug APK build
+      - name: Run Fastlane test & build_demo
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest jacocoTestReport lintDebug assembleDebug
+          fastlane test
+          fastlane build_demo
 
       - name: Upload test reports
         if: always()

@@ -1,0 +1,18 @@
+default_platform(:android)
+
+platform :android do
+  desc "Ejecuta tests unitarios JVM, JaCoCo y Lint"
+  lane :test do
+    gradle(tasks: ["testDebugUnitTest", "jacocoTestReport", "lintDebug"])
+  end
+
+  desc "Ejecuta auditoría estática en SonarQube local"
+  lane :sonar do
+    gradle(tasks: ["testDebugUnitTest", "jacocoTestReport", "sonar"])
+  end
+
+  desc "Compila el APK de demostración en modo debug"
+  lane :build_demo do
+    gradle(task: "assembleDebug")
+  end
+end
