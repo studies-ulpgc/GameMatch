@@ -151,8 +151,12 @@ Para desacoplar los comandos de construcción del proveedor CI/CD y facilitar la
     * `fastlane build_demo`: Genera el artefacto instalable `app-debug.apk`.
 * **Jenkins (`Jenkinsfile`):** Pipeline declarativo multirrama (*Multibranch Pipeline*) validado en contenedor Docker con Android SDK (`SDK 35`), estructurado en cinco etapas (`Checkout`, `Preparar entorno`, `Tests y Cobertura (JaCoCo)`, `Análisis Estático (SonarQube)` con verificación condicional del servidor y `Empaquetar APK Demo` con archivado del binario resultante).
 
-![Ejecución exitosa del pipeline en Jenkins](../readme_media/images/jenkins-pipeline-success_part1.png)
-![Ejecución exitosa del pipeline en Jenkins dentro de develop](../readme_media/images/jenkins-pipeline-success_part2.png)
+<p align="center">
+  <img src="../readme_media/images/jenkins-pipeline-success_part1.png" alt="Ejecución exitosa del pipeline en Jenkins" width="800">
+</p>
+<p align="center">
+  <img src="../readme_media/images/jenkins-pipeline-success_part2.png" alt="Ejecución exitosa del pipeline en Jenkins dentro de develop" width="800">
+</p>
 
 ---
 
