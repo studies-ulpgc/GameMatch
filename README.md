@@ -65,7 +65,7 @@ El proyecto resuelve la fragmentación a la hora de descubrir videojuegos multip
 | **Persistencia Híbrida (Cloud + Offline)** | Sincronización de perfiles, reseñas, favoritos y salas en Cloud Firestore, respaldada por caché local SQLite mediante **Room** (`AppDatabase`, `GameDao`). |
 | **Comunidad y Afinidad** | Creación y gestión de salas de juego (`GameRoom`) en tiempo real y cálculo de compatibilidad entre jugadores (`GenreMatcher`) según sus géneros favoritos. |
 | **Experiencia de Usuario e I18n** | Interfaz Material 3 adaptable con soporte nativo para **Modo Claro / Oscuro** y cambio de idioma en tiempo real (**Español / Inglés**) mediante `LocaleManager`. |
-| **Calidad de Software y CI/CD** | Suite automatizada de pruebas unitarias e instrumentadas, cobertura medida con **JaCoCo**, análisis estático en **SonarQube** (0 archivos > 250 líneas) y pipeline en **GitHub Actions**. |
+| **Calidad de Software y CI/CD** | Suite automatizada de pruebas unitarias e instrumentadas, cobertura medida con **JaCoCo**, análisis estático en **SonarQube** (0 archivos > 250 líneas) y pipeline en GitHub Actions, con integración con Fastlane y Jenkins. |
 
 ---
 

@@ -47,7 +47,7 @@ flowchart LR
 | **Entorno Java** | `actions/setup-java@v4` (`temurin`, Java `17`) | Configura la JVM requerida por Android Gradle Plugin y Kotlin 2.x. |
 | **Caché Gradle** | `gradle/actions/setup-gradle@v4` | Reutiliza dependencias y cachés de compilación entre ejecuciones. |
 | **Inyección de propiedades** | Generación de `local.properties` | Crea credenciales *dummy* (`IGDB_CLIENT_ID` / `IGDB_CLIENT_SECRET`) para permitir la compilación sin exponer secretos reales. |
-| **Verificación y Build** | `./gradlew testDebugUnitTest jacocoTestReport lintDebug assembleDebug` | Ejecuta los 98 tests unitarios, calcula cobertura JaCoCo, pasa Android Lint y genera el APK. |
+| **Verificación y Build** | `./gradlew testDebugUnitTest jacocoTestReport lintDebug assembleDebug` / `fastlane test` / `fastlane build_demo` | Ejecuta los 103 tests unitarios, calcula cobertura JaCoCo, pasa Android Lint y genera el APK. |
 | **Publicación de Artefactos** | `actions/upload-artifact@v4` | Sube tres artefactos descargables desde la interfaz de GitHub Actions. |
 
 ### Artefactos Generados en Cada Ejecución
