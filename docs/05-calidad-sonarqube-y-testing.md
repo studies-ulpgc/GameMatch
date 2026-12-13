@@ -5,11 +5,10 @@
 ## Tabla de Contenidos
 1. [Análisis Estático y Quality Gate en SonarQube](#1-análisis-estático-y-quality-gate-en-sonarqube)
 2. [Métricas Reales de Cobertura con JaCoCo](#2-métricas-reales-de-cobertura-con-jacoco)
-3. [Catálogo Completo de Pruebas Automatizadas (98 Unit Tests + 4 Instrumented Tests)](#3-catálogo-completo-de-pruebas-automatizadas-98-unit-tests--4-instrumented-tests)
-4. [Estrategia de Mocking y Pruebas de Corrutinas (`MockK`, `runTest` y `MainDispatcherRule`)](#4-estrategia-de-mocking-y-pruebas-de-corrutinas-mockk-runtest-y-maindispatcherrule)
-5. [Configuración de JaCoCo y SonarQube en Gradle](#5-configuración-de-jacoco-y-sonarqube-en-gradle)
-6. [Ejecución Local de SonarQube con Docker](#6-ejecución-local-de-sonarqube-con-docker)
-7. [Tabla de Trazabilidad en el Código Fuente](#7-tabla-de-trazabilidad-en-el-código-fuente)
+3. [Estrategia de Mocking y Pruebas de Corrutinas (`MockK`, `runTest` y `MainDispatcherRule`)](#3-estrategia-de-mocking-y-pruebas-de-corrutinas-mockk-runtest-y-maindispatcherrule)
+4. [Configuración de JaCoCo y SonarQube en Gradle](#4-configuración-de-jacoco-y-sonarqube-en-gradle)
+5. [Ejecución Local de SonarQube con Docker](#5-ejecución-local-de-sonarqube-con-docker)
+6. [Tabla de Trazabilidad en el Código Fuente](#6-tabla-de-trazabilidad-en-el-código-fuente)
 
 ---
 
@@ -31,7 +30,7 @@
 | **Vulnerabilities (Seguridad)** | **0** | **A** | Sin credenciales expuestas ni vulnerabilidades de seguridad. |
 | **Code Smells (Mantenibilidad)** | **58** (Deuda: 1d 2h) | **A** | Ratio de deuda técnica mínimo sobre 9.200 líneas. |
 | **Duplications** | **1,2 %** (4 bloques) | — | Muy por debajo del umbral máximo recomendado del 3 %. |
-| **Unit Tests Ejecutados** | **98** | — | 100 % de tests unitarios superados sin fallos ni omisiones. |
+| **Unit Tests Ejecutados** | **103** | — | 100 % de tests unitarios superados sin fallos ni omisiones. |
 | **Tamaño máximo por archivo** | **≤ 250 líneas** | — | Todo el código fuente modularizado cumpliendo el límite estricto (máx. 243 líneas). |
 
 ---
@@ -46,49 +45,7 @@ Tras ejecutar `./gradlew testDebugUnitTest jacocoTestReport`, **JaCoCo** genera 
 
 ---
 
-## 3. Catálogo Completo de Pruebas Automatizadas (98 Unit Tests + 4 Instrumented Tests)
-
-La suite de pruebas está estructurada en dos niveles siguiendo la pirámide de testing de Android:
-
-### 3.1. Pruebas Unitarias JVM (`app/src/test/java/com/pamn/gamematch/`) — 98 Tests
-
-| Paquete / Clase de Test | Nº Tests | Qué Verifica | Herramientas |
-| :--- | :---: | :--- | :--- |
-| **`ui/auth/AuthViewModelTest`** | 5 | Validación de email/campos vacíos, coincidencia/longitud de contraseña y login exitoso. | JUnit4, MockK, `MainDispatcherRule` |
-| **`ui/auth/OnboardingViewModelTest`** | 5 | Selección/deselección de géneros, rango de año de nacimiento y guardado de preferencias. | JUnit4, MockK, `MainDispatcherRule` |
-| **`ui/community/CommunityViewModelTest`** | 9 | Filtrado de usuarios/seguidos, búsqueda textual y ordenación por afinidad y géneros comunes. | JUnit4, MockK, `MainDispatcherRule` |
-| **`ui/detail/GameDetailViewModelTest`** | 8 | Carga asíncrona de precios Steam (con *fallback*), media de reseñas y CRUD de comentarios. | JUnit4, MockK, `runTest` |
-| **`ui/discover/DiscoverViewModelTest`** | 7 | Carga de catálogo, destacados/tendencias, filtros multi-género, precio máximo y favoritos. | JUnit4, MockK, `runTest` |
-| **`ui/favorites/FavoritesViewModelTest`** | 7 | Transiciones `Loading → Success / Empty / Error`, eliminación y restauración de favoritos. | JUnit4, MockK, `runTest` |
-| **`ui/profile/ProfileViewModelTest`** | 4 | Carga de perfil autenticado, validación de año de nacimiento y actualización de contraseña. | JUnit4, MockK, `MainDispatcherRule` |
-| **`ui/settings/AppSettingsViewModelTest`** | 6 | Carga de ajustes desde Firestore, conmutación de tema oscuro y normalización de idioma. | JUnit4, MockK, `mockkStatic` |
-| **`ui/swipe/SwipeViewModelTest`** | 5 | Carga de mazo recomendado, deslizamiento izquierda/derecha, historial y acción deshacer (*Undo*). | JUnit4, MockK, `MainDispatcherRule` |
-| **`data/repository/GameRepositoryTest`** | 11 | Caché Room válida (<24h), *fallback* offline, sincronización IGDB y CRUD de likes/reseñas. | JUnit4, MockK, `runTest` |
-| **`data/repository/SettingsRepositoryTest`** | 6 | Lectura y guardado de tema/idioma en Firestore y manejo de usuarios no autenticados. | JUnit4, MockK |
-| **`GameRecommenderTest`** | 8 | Exclusión de favoritos, filtro `onlyReleased`, prioridad por géneros/precio y relleno `minDeckSize`. | JUnit4 |
-| **`GameSorterTest`** | 7 | Ordenación por relevancia, precio asc/desc (*null-last*), valoración, votos y fechas ISO. | JUnit4 |
-| **`SteamPriceMapperTest`** | 3 | Parseo de lotes de precios Steam en céntimos, juegos *Free-to-Play* y respuestas `data: []`. | JUnit4, Gson |
-| **`GameMapperTest`** | 2 | Extracción del primer `steamAppId` válido y mapeo de `ratingCount` desde DTOs de IGDB. | JUnit4 |
-| **`ComputeFlagsTest`** | 1 | Cálculo de banderas `isFeatured` e `isTrending` según nota, votos y ventana temporal. | JUnit4 |
-| **`GameEntityMapperTest`** | 1 | Conversión ida y vuelta (*round-trip*) `Game → GameEntity → Game` preservando nulos y listas. | JUnit4 |
-| **`GenreMatcherTest`** | 1 | Normalización de etiquetas IGDB en inglés/español hacia las 7 categorías canónicas. | JUnit4 |
-| **`PlatformFamilyTest`** | 1 | Agrupación taxonómica de plataformas en `PC`, `PlayStation`, `Xbox` y `Nintendo`. | JUnit4 |
-| **`PriceFilterTest`** | 1 | Lógica de umbral máximo de precio (`100.0` sin límite vs filtrado estricto con `price == null`). | JUnit4 |
-| **`PriceFormatterTest`** | 1 | Formateo uniforme en euros (`"0,00 €"`, `"19,99 €"`) eliminando espacios Unicode `\u00A0`. | JUnit4 |
-| **`ExampleUnitTest`** | 1 | Verificación base del entorno JUnit4. | JUnit4 |
-
-### 3.2. Pruebas Instrumentadas Android (`app/src/androidTest/java/com/pamn/gamematch/`) — 4 Tests
-
-Ejecutadas sobre motor SQLite real en memoria (`Room.inMemoryDatabaseBuilder`) mediante `./gradlew connectedDebugAndroidTest`:
-
-| Clase de Test | Nº Tests | Qué Verifica |
-| :--- | :---: | :--- |
-| **`data/local/GameDaoTest`** | 3 | Inserción masiva con `upsertAll`, persistencia de `List<String>` mediante `PlatformsConverter`, reemplazo por clave primaria (`OnConflictStrategy.REPLACE`) y vaciado con `clear()`. |
-| **`ExampleInstrumentedTest`** | 1 | Verificación del contexto de aplicación (`com.pamn.gamematch`). |
-
----
-
-## 4. Estrategia de Mocking y Pruebas de Corrutinas (`MockK`, `runTest` y `MainDispatcherRule`)
+## 3. Estrategia de Mocking y Pruebas de Corrutinas (`MockK`, `runTest` y `MainDispatcherRule`)
 
 ### Aislamiento de dependencias con MockK
 
@@ -120,7 +77,7 @@ val testDispatcher: TestDispatcher = UnconfinedTestDispatcher()
 
 ---
 
-## 5. Configuración de JaCoCo y SonarQube en Gradle
+## 4. Configuración de JaCoCo y SonarQube en Gradle
 
 En [`app/build.gradle.kts`](../app/build.gradle.kts) se integran los plugins `jacoco` y `org.sonarqube` (`version "5.1.0.4882"`):
 - La tarea `jacocoTestReport` depende de `testDebugUnitTest`, genera informes XML y HTML, y filtra clases autogeneradas por Android/Room (`R.class`, `BuildConfig.*`, `*_Impl*`, `ComposableSingletons*`).
@@ -128,7 +85,7 @@ En [`app/build.gradle.kts`](../app/build.gradle.kts) se integran los plugins `ja
 
 ---
 
-## 6. Ejecución Local de SonarQube con Docker
+## 5. Ejecución Local de SonarQube con Docker
 
 Para reproducir la auditoría de calidad completa en cualquier entorno local:
 
@@ -144,13 +101,13 @@ docker run -d --name sonarqube -p 9000:9000 sonarqube:lts-community
 
 ---
 
-## 7. Tabla de Trazabilidad en el Código Fuente
+## 6. Tabla de Trazabilidad en el Código Fuente
 
 | Elemento de Calidad / Testing | Fichero en el Repositorio |
 | :--- | :--- |
 | Configuración Gradle de JaCoCo y SonarQube | [`app/build.gradle.kts`](../app/build.gradle.kts) |
 | Regla JUnit4 para corrutinas (`UnconfinedTestDispatcher`) | [`MainDispatcherRule.kt`](../app/src/test/java/com/pamn/gamematch/ui/MainDispatcherRule.kt) |
-| Suite de tests unitarios JVM (22 clases, 98 tests) | [`app/src/test/java/com/pamn/gamematch/`](../app/src/test/java/com/pamn/gamematch/) |
+| Suite de tests unitarios JVM (21 clases, 103 tests) | [`app/src/test/java/com/pamn/gamematch/`](../app/src/test/java/com/pamn/gamematch/) |
 | Suite de tests instrumentados Room (`GameDaoTest`) | [`app/src/androidTest/java/com/pamn/gamematch/data/local/GameDaoTest.kt`](../app/src/androidTest/java/com/pamn/gamematch/data/local/GameDaoTest.kt) |
 | Capturas de auditoría SonarQube y JaCoCo | `readme_media/images/sonarqube-overview_part1.png`, `readme_media/images/sonarqube-overview_part2.png`, `readme_media/images/jacoco-report.png` |
 
