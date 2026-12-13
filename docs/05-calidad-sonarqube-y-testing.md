@@ -44,29 +44,6 @@ Tras ejecutar `./gradlew testDebugUnitTest jacocoTestReport`, **JaCoCo** genera 
   <img src="../readme_media/images/jacoco-report.png" alt="Informe de Cobertura por Paquete en JaCoCo" width="800">
 </p>
 
-### Resumen Global (`app`)
-
-| Métrica JaCoCo | Cubiertas | Perdidas | Total | Cobertura |
-| :--- | :---: | :---: | :---: | :---: |
-| **INSTRUCTIONS (Bytecode)** | 8.998 | 14.846 | 23.844 | **37,74 %** |
-| **BRANCHES (Ramas lógicas)** | 560 | 829 | 1.389 | **40,32 %** |
-| **LINES (Líneas ejecutables)** | 1.267 | 1.594 | 2.861 | **44,29 %** |
-| **SONARQUBE COVERAGE** | — | — | 3,8k líneas | **35,4 %** |
-
-### Cobertura en Paquetes Críticos de Lógica y Estado
-
-La cobertura global incluye en su denominador el código declarativo de las pantallas Jetpack Compose (`ui.components`, `*Screen.kt`, `*Modal.kt`), que se validan visualmente. En los paquetes que concentran la **lógica de negocio, algoritmos, mappers y gestión de estado**, la cobertura alcanza niveles elevados:
-
-| Paquete | Cobertura Instrucciones | Cobertura Ramas | Rol en la Arquitectura |
-| :--- | :---: | :---: | :--- |
-| **`com.pamn.gamematch.data.local.mapper`** | **100 %** | — | Conversión bidireccional `Game ↔ GameEntity`. |
-| **`com.pamn.gamematch.ui.favorites`** | **98 %** | **86 %** | Gestión reactiva de favoritos con estados sellados. |
-| **`com.pamn.gamematch.ui.settings`** | **85 %** | **87 %** | Control de tema oscuro e internacionalización. |
-| **`com.pamn.gamematch.data.remote.mapper`** | **79 %** | **59 %** | Parseo de precios Steam, DTOs IGDB y cálculo de *flags*. |
-| **`com.pamn.gamematch.data.model`** | **73 %** | — | Modelos de dominio (`Game`, `User`, `GameRoom`, `GameReview`). |
-| **`com.pamn.gamematch.utils`** | **62 %** | **63 %** | Recomendador, ordenación, géneros, plataformas y validación. |
-| **`com.pamn.gamematch.ui.auth`** | **59 %** | **33 %** | Autenticación, registro y validación de *onboarding*. |
-
 ---
 
 ## 3. Catálogo Completo de Pruebas Automatizadas (98 Unit Tests + 4 Instrumented Tests)
