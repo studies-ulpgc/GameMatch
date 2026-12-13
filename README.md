@@ -405,11 +405,9 @@ El proyecto cuenta con una suite automatizada compuesta por **21 clases de prueb
 
 Resultados obtenidos ejecutando `./gradlew testDebugUnitTest jacocoTestReport` (excluyendo clases autogeneradas y vistas declarativas Compose):
 
-| Métrica JaCoCo | Elementos Cubiertos | Total Analizado | Porcentaje |
-| :--- | :---: | :---: | :---: |
-| **Líneas (`LINE`)** | `1 267` | `2 861` | **44.29 %** |
-| **Ramas (`BRANCH`)** | `560` | `1 389` | **40.32 %** |
-| **Instrucciones (`INSTRUCTION`)** | `8 998` | `23 844` | **37.74 %** |
+<p align="center">
+  <img src="./readme_media/images/jacoco-report.png" alt="Informe de Cobertura por Paquete en JaCoCo" width="800">
+</p>
 
 ---
 
