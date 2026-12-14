@@ -537,4 +537,4 @@ La planificación y el seguimiento se gestionaron mediante [GitHub Issues](https
 
 *Proyecto desarrollado para la asignatura **Programación de Aplicaciones Móviles Nativas (PAMN)** — Grado en Ingeniería Informática (ULPGC).*
 
-</div>v
+</div>
