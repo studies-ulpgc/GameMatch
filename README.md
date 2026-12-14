@@ -468,17 +468,73 @@ En cumplimiento con las directrices de transparencia académica de la asignatura
 
 ---
 
-### 7.4. Autoras
+### 7.4. Autoras, Organización del Equipo y Reparto de Tareas
+
+El trabajo se distribuyó de forma equilibrada entre las dos integrantes del grupo, integrando los cambios mediante ramas de funcionalidad y [Pull Requests](https://github.com/studies-ulpgc/GameMatch/pulls?q=is%3Apr+state%3Aclosed) revisados conjuntamente:
 
 <div align="center">
 
-| Integrante | Rol y Contribución Principal | Perfil GitHub |
-| :--- | :--- | :---: |
-| **Dácil Santana Ortega** | Arquitectura MVVM, Persistencia Room/Firestore, Integración APIs (IGDB/Steam), CI/CD, Calidad y Testing | [![GitHub](https://img.shields.io/badge/GitHub-studies--ulpgc-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/studies-ulpgc) |
-| **Naiara Díaz Hernández** | Diseño UI/UX Jetpack Compose, Flujos de Autenticación, Comunidad/Salas, Internacionalización y Testing | [![GitHub](https://img.shields.io/badge/GitHub-Naiara262005-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Naiara262005) |
+| Integrante | Subgrupo | Perfil GitHub |
+| :--- | :---: | :---: |
+| **Dácil Santana Ortega** | Subgrupo 41 | [![GitHub](https://img.shields.io/badge/GitHub-studies--ulpgc-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/studies-ulpgc) |
+| **Naiara Díaz Hernández** | Subgrupo 42 | [![GitHub](https://img.shields.io/badge/GitHub-Naiara262005-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Naiara262005) |
+
+</div>
+
+#### Integrante 1 — Dácil Santana Ortega (Subgrupo 41 · [`@studies-ulpgc`](https://github.com/studies-ulpgc))
+- Diseño e implementación del flujo de autenticación (`LoginScreen`, `SignUpScreen`, `AuthViewModel`), asistente inicial (`OnboardingScreen`) y pantalla de perfil (`ProfileScreen`, edición de avatar y credenciales).
+  - [Issue #1](https://github.com/studies-ulpgc/GameMatch/issues/1) · [Issue #3](https://github.com/studies-ulpgc/GameMatch/issues/3) · [Issue #4](https://github.com/studies-ulpgc/GameMatch/issues/4)
+- Implementación de la pantalla principal de Swipe (`SwipeScreen`, `GameCard`, `SwipeViewModel` y lógica de *Undo*).
+  - [Issue #2](https://github.com/studies-ulpgc/GameMatch/issues/2)
+- Configuración de calidad y DevOps: JaCoCo, SonarQube local, pipeline CI en GitHub Actions y ampliación de pruebas unitarias e instrumentadas de Room.
+  - [Issue #25](https://github.com/studies-ulpgc/GameMatch/issues/25) · [Issue #26](https://github.com/studies-ulpgc/GameMatch/issues/26)
+
+#### Integrante 2 — Naiara Díaz Hernández (Subgrupo 42 · [`@Naiara262005`](https://github.com/Naiara262005))
+- Diseño e implementación de la pantalla de Favoritos con cuadrícula y opción de deshacer (`FavoritesScreen`, `FavoritesViewModel`).
+  - [Issue #10](https://github.com/studies-ulpgc/GameMatch/issues/10)
+- Desarrollo de la pantalla Descubrir con carruseles de destacados/tendencias, búsqueda y filtros combinados (`DiscoverScreen`, `DiscoverViewModel`).
+  - [Issue #14](https://github.com/studies-ulpgc/GameMatch/issues/14)
+- Implementación completa del módulo de Comunidad y salas multijugador (`CommunityScreen`, `CommunityViewModel`, `CommunityRepository`) y del sistema de valoraciones y reseñas comunitarias.
+  - [Issue #17](https://github.com/studies-ulpgc/GameMatch/issues/17) · [Issue #20](https://github.com/studies-ulpgc/GameMatch/issues/20)
+
+#### Trabajo conjunto y transversal
+- Integración de las APIs externas de IGDB y Steam — [Issue #5](https://github.com/studies-ulpgc/GameMatch/issues/5)
+- Soporte bilingüe ES/EN y tema oscuro/claro persistente en Firestore — [Issue #6](https://github.com/studies-ulpgc/GameMatch/issues/6)
+- Refactorización modular de componentes — [Issue #7](https://github.com/studies-ulpgc/GameMatch/issues/7)
+- Batería de tests unitarios — [Issue #11](https://github.com/studies-ulpgc/GameMatch/issues/11)
+- Documentación técnica, agentes y demos — [Issue #8](https://github.com/studies-ulpgc/GameMatch/issues/8) · [Issue #9](https://github.com/studies-ulpgc/GameMatch/issues/9) · [Issue #12](https://github.com/studies-ulpgc/GameMatch/issues/12) · [Issue #27](https://github.com/studies-ulpgc/GameMatch/issues/27)
 
 ---
 
+### 7.5. Trazabilidad en GitHub (Issues y Versionado)
+
+La planificación y el seguimiento se gestionaron mediante [GitHub Issues](https://github.com/studies-ulpgc/GameMatch/issues?q=is%3Aissue+state%3Aclosed) vinculados a los *commits*, ramas de desarrollo y [Pull Requests](https://github.com/studies-ulpgc/GameMatch/pulls?q=is%3Apr+state%3Aclosed) (desde [`issues/#1`](https://github.com/studies-ulpgc/GameMatch/issues/1) hasta [`issues/#27`](https://github.com/studies-ulpgc/GameMatch/issues/27)), entregando una versión estable etiquetada (`v1.0.0`) en la rama [`main`](https://github.com/studies-ulpgc/GameMatch/tree/main).
+
+- **Repositorio:** [https://github.com/studies-ulpgc/GameMatch](https://github.com/studies-ulpgc/GameMatch)
+- **Issues cerrados:** [Ver todos los Issues cerrados](https://github.com/studies-ulpgc/GameMatch/issues?q=is%3Aissue+state%3Aclosed)
+  - [Issue #1](https://github.com/studies-ulpgc/GameMatch/issues/1) — Flujo de autenticación (`LoginScreen`, `SignUpScreen`, `AuthViewModel`)
+  - [Issue #2](https://github.com/studies-ulpgc/GameMatch/issues/2) — Pantalla principal de Swipe (`SwipeScreen`, `GameCard`, `SwipeViewModel`, *Undo*)
+  - [Issue #3](https://github.com/studies-ulpgc/GameMatch/issues/3) — Pantalla de perfil (`ProfileScreen`, avatar y credenciales)
+  - [Issue #4](https://github.com/studies-ulpgc/GameMatch/issues/4) — Asistente inicial (`OnboardingScreen`)
+  - [Issue #5](https://github.com/studies-ulpgc/GameMatch/issues/5) — Integración de APIs externas (IGDB y Steam)
+  - [Issue #6](https://github.com/studies-ulpgc/GameMatch/issues/6) — Soporte bilingüe ES/EN y tema oscuro/claro en Firestore
+  - [Issue #7](https://github.com/studies-ulpgc/GameMatch/issues/7) — Refactorización modular de componentes
+  - [Issue #8](https://github.com/studies-ulpgc/GameMatch/issues/8) — Realizar la memoria
+  - [Issue #9](https://github.com/studies-ulpgc/GameMatch/issues/9) — Realizar un README
+  - [Issue #10](https://github.com/studies-ulpgc/GameMatch/issues/10) — Realizar la página de favoritos (`FavoritesScreen`, `FavoritesViewModel`)
+  - [Issue #11](https://github.com/studies-ulpgc/GameMatch/issues/11) — Implementación de los tests unitarios
+  - [Issue #12](https://github.com/studies-ulpgc/GameMatch/issues/12) — Emplear agentes
+  - [Issue #14](https://github.com/studies-ulpgc/GameMatch/issues/14) — Realizar la pantalla de Descubrir (`DiscoverScreen`, `DiscoverViewModel`)
+  - [Issue #17](https://github.com/studies-ulpgc/GameMatch/issues/17) — Implementación de la pantalla de Comunidad y salas de juego
+  - [Issue #20](https://github.com/studies-ulpgc/GameMatch/issues/20) — Sistema de valoraciones y reseñas comunitarias en detalle de juego
+  - [Issue #25](https://github.com/studies-ulpgc/GameMatch/issues/25) — Configurar CI/CD y SonarQube
+  - [Issue #26](https://github.com/studies-ulpgc/GameMatch/issues/26) — Ampliar batería de tests y Room `androidTest`
+  - [Issue #27](https://github.com/studies-ulpgc/GameMatch/issues/27) — Add demos
+
+---
+
+<div align="center">
+
 *Proyecto desarrollado para la asignatura **Programación de Aplicaciones Móviles Nativas (PAMN)** — Grado en Ingeniería Informática (ULPGC).*
 
-</div>
+</div>v
